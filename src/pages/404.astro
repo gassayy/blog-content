@@ -1,13 +1,12 @@
 ---
-import PageLayout from "@/layouts/Base.astro";
-
-const meta = {
-	description: "Oops! It looks like this page is lost in space!",
-	title: "Oops! You found a missing page!",
-};
+import MetaPage from "@/components/MetaPage.astro"
+import Layout from "@/layouts/Layout.astro"
 ---
 
-<PageLayout meta={meta}>
-	<h1 class="title mb-12">404 | Oops something went wrong</h1>
-	<p class="mb-8">Please use the navigation to find your way back</p>
-</PageLayout>
+<Layout crumbs={[{ label: "404", href: "/404" }]}>
+  <MetaPage slot="head" title="404" />
+  <prose-content>
+    <h1>404</h1>
+    <p>This page does not exist.</p>
+  </prose-content>
+</Layout>

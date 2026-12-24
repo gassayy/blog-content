@@ -3,37 +3,44 @@
 Personal blog of Gassa Yan, restarting in 2027.
 Live at [blog.gassayy.com](https://blog.gassayy.com/).
 
-Built with [Astro](https://astro.build) (Astro Cactus theme), deployed as static
-assets via Cloudflare (`wrangler.toml`).
+Built with [Astro](https://astro.build) using the
+[astro-erudite](https://github.com/jktrn/astro-erudite) theme (MIT),
+deployed as static assets via Cloudflare Workers Builds (`wrangler.toml`).
 
 ## Develop
 
 ```sh
 pnpm install
 pnpm dev      # local dev server
-pnpm build    # production build to dist/ (+ pagefind search index)
-pnpm check    # astro check
+pnpm build    # astro check + production build to dist/
 ```
+
+Note: dependencies are pinned to exact versions in `package.json` —
+the theme's markdown pipeline (satteri) breaks on minor version drift.
+The build script clears `.astro` / `node_modules/.astro` first so deleted
+posts do not resurrect from the content cache.
 
 ## Writing
 
-- Posts: `src/content/post/<slug>.md` (or `<slug>/index.md` with co-located images)
-- Notes: `src/content/note/<slug>.md`
-- Tag pages: optional overrides in `src/content/tag/<tag>.md`
+- Posts: `src/content/blog/<slug>/index.md` (subposts: extra `.md` files
+  in the same folder become sections in the right-side table of contents)
+- Authors: `src/content/authors/<id>.md`
+- Projects: `src/content/projects/<slug>.md`
 
 Post frontmatter:
 
 ```yaml
 ---
-title: "Post title"          # max 60 chars
+title: "Post title"
 description: "One-liner"
-publishDate: "01 Jan 2027"
-tags: ["example"]
-draft: true                  # remove / set false to publish
-# pinned: true
-# updatedDate: "02 Jan 2027"
-# coverImage: { src: "./cover.png", alt: "..." }
+date: 2027-01-01
+authors:
+  - gassa
+tags:
+  - example
+# draft: true
+# image: ./assets/banner.png
 ---
 ```
 
-Site-wide settings (title, author, URL, menu) live in `src/site.config.ts`.
+Site-wide settings live in `src/consts.ts`.
