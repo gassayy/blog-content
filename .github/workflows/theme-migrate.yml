@@ -5,12 +5,15 @@ on:
     paths: [".github/workflows/theme-migrate.yml"]
 permissions:
   contents: write
+  pull-requests: write
 jobs:
   migrate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Finish astro-erudite migration in one commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           rm -rf \
@@ -68,6 +71,8 @@ jobs:
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b theme-migrate-finish
           git add -A
           git commit -m "feat: switch theme to astro-erudite (finish migration)"
-          git push
+          git push -f origin theme-migrate-finish
+          gh pr create --base main --head theme-migrate-finish --title "feat: switch theme to astro-erudite (finish migration)" --body "One-commit finish of the astro-erudite migration: removes remaining Cactus files, adds binary theme assets."
