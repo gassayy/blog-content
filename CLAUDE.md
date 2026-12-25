@@ -1,27 +1,17 @@
-# Gassa's Blog
+@README.md
 
-Personal blog at blog.gassayy.com. Astro 7 with the astro-erudite theme,
-deployed as static assets through Cloudflare Workers Builds.
-See README.md for the post frontmatter template.
+The README above covers the stack, commands, content layout and frontmatter.
+Keep project facts there; this file is only for rules Claude should follow.
 
-## Commands
-- `pnpm dev`: local server
-- `pnpm build`: type check and production build; run before calling a change done
-- `pnpm format`: format with Biome
+## Working rules
 - Use pnpm only, never npm or yarn
+- Run `pnpm build` before calling a change done
+- Don't upgrade dependencies or loosen their pinned versions unless asked
+- Don't remove the cache clearing from the build script
 
-## Gotchas
-- Dependencies are pinned to exact versions. Don't upgrade them or add `^`/`~`
-  unless asked: the satteri markdown pipeline breaks on minor version drift.
-- Keep the cache clearing in the build script, or deleted posts reappear.
-
-## Content
-- Posts: `src/content/blog/<slug>/index.md`, with kebab-case slugs
-- Extra `.md` files in a post's folder become subposts
-- Site-wide settings: `src/consts.ts`
+## Writing
+- Use kebab-case slugs
 - Set `draft: true` on new posts; only I remove it
-
-## Writing style
 - When editing, fix grammar and clarity but keep my voice
 - Never invent personal experiences, numbers or quotes; ask me instead
 

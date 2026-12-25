@@ -9,10 +9,15 @@ deployed as static assets via Cloudflare Workers Builds (`wrangler.toml`).
 
 ## Develop
 
+Requires Node >= 22.12 and pnpm.
+
 ```sh
 pnpm install
-pnpm dev      # local dev server
-pnpm build    # astro check + production build to dist/
+pnpm dev           # local dev server
+pnpm build         # astro check + production build to dist/
+pnpm preview       # serve the production build locally
+pnpm format        # format with Biome
+pnpm format:check  # check formatting without writing
 ```
 
 Note: dependencies are pinned to exact versions in `package.json` —
@@ -38,9 +43,26 @@ authors:
   - gassa
 tags:
   - example
+# order: 1
 # draft: true
 # image: ./assets/banner.png
 ---
 ```
 
+Project frontmatter:
+
+```yaml
+---
+name: "Project name"
+description: "One-liner"
+link: "https://example.com"
+# tags:
+#   - example
+# image: ./assets/banner.png
+# startDate: 2027-01-01
+# endDate: 2027-06-01
+---
+```
+
+Content schemas are defined in `src/content.config.ts`.
 Site-wide settings live in `src/consts.ts`.
